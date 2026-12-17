@@ -1,0 +1,107 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the accompanying manuscript."
+title: "korean-adolescent-odd-digital-pathways: explainable machine learning, co-primary current/lifetime ODD hierarchical logistic regression, and contextual educational screen-time interaction modeling in NMHSK-CA 2022"
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/dablro12/korean-adolescent-odd-digital-pathways"
+version: 1.1.0
+date-released: "2026-12-17"
+abstract: >-
+  Reproducible two-track Python analytic pipeline for the 2022 National Mental Health Survey of Korea,
+  Child and Adolescent (NMHSK-CA 2022; N = 3,382 adolescents aged 12-17 years across 43 strata and
+  1,090 survey clusters), combining prevalence-preserving nested 5x5-fold machine learning,
+  survey-cluster-grouped cross-validation, out-of-fold TreeSHAP attribution and stratum-dilution
+  auditing, SAS-SV item-overlap sensitivity stripping (8-item and 6-item compulsive cores), co-primary
+  current-active and lifetime DSM-5 ODD hierarchical logistic regression, multinomial and two-parent
+  heterogeneity testing, psychiatric comorbidity adjustment (caregiver K-DBDRS 18-item DSM-5 ADHD and
+  youth KSADS-COMP mood/anxiety disorders), G-computation standardized risk differences, and complex
+  survey-weighted Taylor-linearized domain regression.
+authors:
+  - family-names: Do
+    given-names: Ryemi
+    orcid: "https://orcid.org/0000-0003-3613-9955"
+    affiliation: "Biomedical Research Institute, Seoul National University Hospital, Seoul, Republic of Korea"
+  - family-names: Choe
+    given-names: Daehyeon
+    orcid: "https://orcid.org/0009-0004-2037-8761"
+    affiliation: "Interdisciplinary Program in Medical Informatics, Seoul National University College of Medicine, and Department of Transdisciplinary Medicine, Seoul National University Hospital, Seoul, Republic of Korea"
+  - family-names: Oh
+    given-names: Seungbin
+    orcid: "https://orcid.org/0000-0003-4350-229X"
+    affiliation: "Department of Psychiatry, Boston University School of Medicine, Boston, MA, USA"
+  - family-names: Kim
+    given-names: Soyeon
+    orcid: "https://orcid.org/0000-0002-9102-5814"
+    affiliation: "Department of Psychiatry and Behavioural Neurosciences, McMaster University, Hamilton, ON, Canada"
+  - family-names: Sim
+    given-names: Hewoen
+    orcid: "https://orcid.org/0009-0005-4106-2157"
+    affiliation: "Biomedical Research Institute, Seoul National University Hospital, Seoul, Republic of Korea"
+  - family-names: Hwang
+    given-names: Sumin
+    orcid: "https://orcid.org/0009-0006-4778-7754"
+    affiliation: "Biomedical Research Institute, Seoul National University Hospital, Seoul, Republic of Korea"
+  - family-names: Park
+    given-names: Sohyun
+    orcid: "https://orcid.org/0000-0001-8974-7984"
+    affiliation: "Department of Psychiatry, Ewha Womans University Seoul Hospital, Ewha Womans University College of Medicine, Seoul, Republic of Korea"
+  - family-names: Lee
+    given-names: Chae Rim
+    orcid: "https://orcid.org/0009-0007-4353-9005"
+    affiliation: "Division of Child and Adolescent Psychiatry, Department of Neuropsychiatry, Seoul National University Hospital, Seoul, Republic of Korea"
+  - family-names: Kong
+    given-names: Hyoun-Joong
+    orcid: "https://orcid.org/0000-0001-5456-4862"
+    affiliation: "Department of Transdisciplinary Medicine, Seoul National University Hospital, Seoul, Republic of Korea"
+  - family-names: Kim
+    given-names: Bung-Nyun
+    orcid: "https://orcid.org/0000-0002-2403-3291"
+    affiliation: "Division of Child and Adolescent Psychiatry, Department of Neuropsychiatry, Seoul National University Hospital, Seoul, Republic of Korea"
+keywords:
+  - oppositional defiant disorder
+  - problematic smartphone use
+  - educational screen time
+  - explainable machine learning
+  - TreeSHAP
+  - nested cross-validation
+  - effect modification
+  - psychiatric comorbidity
+  - K-DBDRS ADHD
+  - KSADS-COMP
+  - NMHSK-CA 2022
+preferred-citation:
+  type: article
+  title: "Problematic Smartphone Use and Contextual Educational Screen-Time Interactions in Adolescent Oppositional Defiant Disorder: Explainable Machine Learning and Logistic Regression Analysis of a Nationwide Korean Survey"
+  status: submitted
+  year: 2026
+  authors:
+    - family-names: Do
+      given-names: Ryemi
+      orcid: "https://orcid.org/0000-0003-3613-9955"
+    - family-names: Choe
+      given-names: Daehyeon
+      orcid: "https://orcid.org/0009-0004-2037-8761"
+    - family-names: Oh
+      given-names: Seungbin
+      orcid: "https://orcid.org/0000-0003-4350-229X"
+    - family-names: Kim
+      given-names: Soyeon
+      orcid: "https://orcid.org/0000-0002-9102-5814"
+    - family-names: Sim
+      given-names: Hewoen
+      orcid: "https://orcid.org/0009-0005-4106-2157"
+    - family-names: Hwang
+      given-names: Sumin
+      orcid: "https://orcid.org/0009-0006-4778-7754"
+    - family-names: Park
+      given-names: Sohyun
+      orcid: "https://orcid.org/0000-0001-8974-7984"
+    - family-names: Lee
+      given-names: Chae Rim
+      orcid: "https://orcid.org/0009-0007-4353-9005"
+    - family-names: Kong
+      given-names: Hyoun-Joong
+      orcid: "https://orcid.org/0000-0001-5456-4862"
+    - family-names: Kim
+      given-names: Bung-Nyun
+      orcid: "https://orcid.org/0000-0002-2403-3291"
