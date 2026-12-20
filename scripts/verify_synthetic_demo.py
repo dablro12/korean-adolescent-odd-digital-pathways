@@ -468,6 +468,22 @@ def main() -> int:
     assert "L_Comorb_C_FullJoint_ADHDz_MoodAnxCP_PHQ10_GAD10" in b6_syn["lifetime_ODD_comorbidity_models"]
     assert shap_dil_syn["st_edu_x_parent_edu_college"]["exact_convex_decomposition"]["max_abs_decomposition_error"] < 1e-12
 
+    # [6/6] v11 primitives: Firth penalized logit, Holm and Benjamini-Hochberg, in memory
+    import importlib.util as _ilu
+    _spec = _ilu.spec_from_file_location("v11core", str(Path(__file__).resolve().parent / "07_v11_regression_core.py"))
+    _v11 = _ilu.module_from_spec(_spec)
+    sys.modules["v11core"] = _v11
+    _spec.loader.exec_module(_v11)
+    _rng = np.random.default_rng(7)
+    _n = 300
+    _df = pd.DataFrame({"x": _rng.normal(size=_n), "z": _rng.integers(0, 2, _n)})
+    _df["y"] = (_rng.random(_n) < 1 / (1 + np.exp(-(-2.0 + 0.8 * _df.x + 0.5 * _df.z)))).astype(int)
+    _fres, _step = _v11.firth("y ~ x + z", _df)
+    assert _step < 1e-8 and np.isfinite(_fres["x"]["aor"]) and _fres["x"]["aor"] > 1.0
+    _ps = [0.001, 0.02, 0.04, 0.3]
+    assert (_v11.holm(_ps) >= np.array(_ps)).all() and (_v11.bh(_ps) <= _v11.holm(_ps) + 1e-12).all()
+    print(f"[6/6] v11 Firth convergence step={_step:.1e}, x aOR={_fres['x']['aor']:.2f}; Holm and BH monotonicity verified.")
+
     _cleanup_pycache()
     elapsed = time.time() - t0
     print(

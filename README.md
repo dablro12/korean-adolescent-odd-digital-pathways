@@ -122,6 +122,10 @@ korean-adolescent-odd-digital-pathways/
 │   ├── 05_generate_figures.py                                   Vector (.pdf, .svg) & 600-DPI (.png) generator for Figures 1-4 & Supp Figs 1-6
 │   ├── 06_major_revision_comorbidity_heterogeneity_sas.py       Complete v10 suite: survey Table 1, co-primary Current ODD, multinomial &
 │   │                                                            two-parent heterogeneity, G-comp RDs, SAS-8/6, K-DBDRS ADHD-18 & SHAP dilution
+│   ├── 07_v11_regression_core.py                                Locked primary specification, cluster-robust SE, Holm/BH, Firth, crude ORs, optimism-corrected C,
+│   │                                                            threshold sensitivity, caregiver-rated ODD agreement and regression, sleep/school confounders
+│   ├── 08_v11_ml_nonperp.py                                     Co-primary 13-predictor (no perpetration) ML for 8 classifiers, paired bootstrap, subgroups, pure-ODD ML
+│   ├── 09_v11_supp_refit.py                                     Primary-covariate refit of Supp Tables 6 and 9, Figure 4 G-computation data, robustness matrix
 │   └── verify_synthetic_demo.py                                 In-memory synthetic smoke test (N = 400; 0 disk data files; runs in < 15 s)
 ├── docs/
 │   └── VARIABLE_CODEBOOK.md                                     Complete variable dictionary, raw survey mappings, SAS-8/6 & K-DBDRS ADHD-18
@@ -193,7 +197,7 @@ Researchers holding institutional data-access approval from the National Center 
 
 ```bash
 export NMHSK_RAW_DATA_PATH="/secure/external/path/adolescents_data.xlsx"
-export ODD_OUTPUT_DIR="/secure/external/path/odd_v10_outputs"
+export ODD_OUTPUT_DIR="/secure/external/path/odd_v11_outputs"
 
 python scripts/01_prepare_dataset.py --raw-xlsx "$NMHSK_RAW_DATA_PATH" --output-dir "$ODD_OUTPUT_DIR"
 python scripts/02_train_ml_and_shap.py --output-dir "$ODD_OUTPUT_DIR"
@@ -201,6 +205,10 @@ python scripts/03_run_logistic_models.py --output-dir "$ODD_OUTPUT_DIR"
 python scripts/04_cluster_cv_and_temporal_odd.py --output-dir "$ODD_OUTPUT_DIR"
 python scripts/05_generate_figures.py --output-dir "$ODD_OUTPUT_DIR"
 python scripts/06_major_revision_comorbidity_heterogeneity_sas.py --raw-xlsx "$NMHSK_RAW_DATA_PATH" --output-dir "$ODD_OUTPUT_DIR"
+# v11 reviewer-driven analyses (read NMHSK_RAW_DATA_PATH and ODD_OUTPUT_DIR from the environment)
+python scripts/07_v11_regression_core.py
+python scripts/08_v11_ml_nonperp.py
+python scripts/09_v11_supp_refit.py
 ```
 
 ### Script-to-Manuscript Deliverable Mapping and Expected Runtime
@@ -212,6 +220,9 @@ python scripts/06_major_revision_comorbidity_heterogeneity_sas.py --raw-xlsx "$N
 | `scripts/03_run_logistic_models.py` | Complete-case ($N = 3,355$) hierarchical logistic regression, ROR, RERI/AP, $E$-values, Harrell $B = 500$ optimism, 4-tier & binary G-computation, No-PSU regression, survey-weighted domain regression (43 strata, 1,090 survey clusters, $\text{df} = 1,047$), 9 comparator screen modalities, pure ODD ($n = 130$) | Dose-response G-computation curves for **Figure 4** & **Supplementary Figures 4–6**; baseline & comparator screen modality tables | ~3–5 min |
 | `scripts/04_cluster_cv_and_temporal_odd.py` | 1,090-survey-cluster-grouped nested $5 \times 5$ `StratifiedGroupKFold` + 2,000 whole-cluster bootstrap; clean never-ODD ($n = 3,178$) current ($n = 115$) vs. past-only ($n = 62$) ODD disaggregation | **Supplementary Table 3**; temporal ODD disaggregation checks | ~1.5–3 min |
 | `scripts/05_generate_figures.py` | Publication vector (`.pdf`, `.svg`) and 600-DPI RGB (`.png`) figure rendering | **Figures 1–4**; **Supplementary Figures 1–6** | < 30 s |
+| `scripts/07_v11_regression_core.py` | Primary specification (lifetime Model 2; current ODD key secondary), survey-cluster-robust SE, Holm and Benjamini-Hochberg across six focal interactions, Firth penalized logit, 500-replicate optimism-corrected C, exposure-threshold sensitivity, caregiver K-DBDRS ODD agreement and caregiver-anchored regression, sleep and school-level adjustment | **Table 4** (cluster-robust); **Supplementary Tables 14, 15, 17** | ~1 min |
+| `scripts/08_v11_ml_nonperp.py` | Eight classifiers on 13 non-perpetration predictors (with vs. without PSU), paired bootstrap, cross-classifier contrasts, calibration CIs, subgroup AUROC, pure-ODD ML | **Supplementary Table 13**; Section 3.2 | ~30-40 min |
+| `scripts/09_v11_supp_refit.py` | Primary-covariate refit of no-PSU and robustness models, Figure 4 G-computation with cluster bootstrap, comparator screen modalities, robustness matrix | **Figure 4**; **Supplementary Tables 6, 9, 16** | ~3 min |
 | `scripts/06_major_revision_comorbidity_heterogeneity_sas.py` | Survey-weighted prevalence & survey-weighted **Table 1** (Fisher's exact if expected $< 5$); co-primary **Current Active ODD ($N = 3,293$)** & **Lifetime ODD ($N = 3,355$)** **Table 4** models (retaining `income_100m` + `cyb_vic`); multinomial & two-parent ($N = 3,117$) heterogeneity tests; cell counts, Knol-VanderWeele RERI & G-computation RDs; SAS-SV 8/6-item stripping (logistic + ML); K-DBDRS 18-item ADHD + KSADS-COMP mood/anxiety + caregiver PHQ-9/GAD-7 $\ge 10$; TreeSHAP stratum-dilution audit | **Table 1** (survey-weighted), **Table 4** (co-primary Lifetime & Current Active ODD), and all **v10 Supplementary Sensitivity, Heterogeneity, SAS-SV Overlap, & Comorbidity Tables** | ~5–7 min |
 
 ---
