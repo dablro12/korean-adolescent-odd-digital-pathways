@@ -209,6 +209,11 @@ python scripts/06_major_revision_comorbidity_heterogeneity_sas.py --raw-xlsx "$N
 python scripts/07_v11_regression_core.py
 python scripts/08_v11_ml_nonperp.py
 python scripts/09_v11_supp_refit.py
+# v12 analyses (current ODD primary; run 07 first)
+python scripts/10_v12_additional.py
+python scripts/11_v12_repeated_cluster_cv.py
+python scripts/12_v12_fig4_current.py
+python scripts/13_v12_caregiver_model.py
 ```
 
 ### Script-to-Manuscript Deliverable Mapping and Expected Runtime
@@ -220,9 +225,13 @@ python scripts/09_v11_supp_refit.py
 | `scripts/03_run_logistic_models.py` | Complete-case ($N = 3,355$) hierarchical logistic regression, ROR, RERI/AP, $E$-values, Harrell $B = 500$ optimism, 4-tier & binary G-computation, No-PSU regression, survey-weighted domain regression (43 strata, 1,090 survey clusters, $\text{df} = 1,047$), 9 comparator screen modalities, pure ODD ($n = 130$) | Dose-response G-computation curves for **Figure 4** & **Supplementary Figures 4–6**; baseline & comparator screen modality tables | ~3–5 min |
 | `scripts/04_cluster_cv_and_temporal_odd.py` | 1,090-survey-cluster-grouped nested $5 \times 5$ `StratifiedGroupKFold` + 2,000 whole-cluster bootstrap; clean never-ODD ($n = 3,178$) current ($n = 115$) vs. past-only ($n = 62$) ODD disaggregation | **Supplementary Table 3**; temporal ODD disaggregation checks | ~1.5–3 min |
 | `scripts/05_generate_figures.py` | Publication vector (`.pdf`, `.svg`) and 600-DPI RGB (`.png`) figure rendering | **Figures 1–4**; **Supplementary Figures 1–6** | < 30 s |
-| `scripts/07_v11_regression_core.py` | Primary specification (lifetime Model 2; current ODD key secondary), survey-cluster-robust SE, Holm and Benjamini-Hochberg across six focal interactions, Firth penalized logit, 500-replicate optimism-corrected C, exposure-threshold sensitivity, caregiver K-DBDRS ODD agreement and caregiver-anchored regression, sleep and school-level adjustment | **Table 4** (cluster-robust); **Supplementary Tables 14, 15, 17** | ~1 min |
+| `scripts/07_v11_regression_core.py` | Primary specification (lifetime Model 2; current ODD secondary), survey-cluster-robust SE, Holm and Benjamini-Hochberg across six focal interactions, Firth penalized logit, 500-replicate optimism-corrected C, exposure-threshold sensitivity, caregiver K-DBDRS ODD agreement and caregiver-anchored regression, sleep and school-level adjustment | **Table 4** (cluster-robust); **Supplementary Tables 14, 15, 17** | ~1 min |
 | `scripts/08_v11_ml_nonperp.py` | Eight classifiers on 13 non-perpetration predictors (with vs. without PSU), paired bootstrap, cross-classifier contrasts, calibration CIs, subgroup AUROC, pure-ODD ML | **Supplementary Table 13**; Section 3.2 | ~30-40 min |
 | `scripts/09_v11_supp_refit.py` | Primary-covariate refit of no-PSU and robustness models, Figure 4 G-computation with cluster bootstrap, comparator screen modalities, robustness matrix | **Figure 4**; **Supplementary Tables 6, 9, 16** | ~3 min |
+| `scripts/10_v12_additional.py` | Single-modifier cluster-robust models (current, lifetime, caregiver-rated ODD) with stratum aORs, Knol-VanderWeele RERI, G-computation risk differences, split-half stability, 18-test threshold Holm family, negative-control outcomes, informant concordance, E-values | **Table 5**; **Supplementary Table 18** | ~5 min |
+| `scripts/11_v12_repeated_cluster_cv.py` | 20-repeat survey-cluster-grouped CV (logistic regression and gradient boosting; 13 vs 12 predictors), cluster-bootstrap CIs, decision curve vs treat-all | **Table 2** (cluster-grouped), Section 3.2 | ~10 min |
+| `scripts/12_v12_fig4_current.py` | Current-ODD G-computation curves with cluster bootstrap | **Figure 4** data | ~3 min |
+| `scripts/13_v12_caregiver_model.py` | Caregiver-rated ODD (K-DBDRS ODD-8 >= 4) Models 1 and 2, cluster-robust | **Table 4** (caregiver column) | ~1 min |
 | `scripts/06_major_revision_comorbidity_heterogeneity_sas.py` | Survey-weighted prevalence & survey-weighted **Table 1** (Fisher's exact if expected $< 5$); co-primary **Current Active ODD ($N = 3,293$)** & **Lifetime ODD ($N = 3,355$)** **Table 4** models (retaining `income_100m` + `cyb_vic`); multinomial & two-parent ($N = 3,117$) heterogeneity tests; cell counts, Knol-VanderWeele RERI & G-computation RDs; SAS-SV 8/6-item stripping (logistic + ML); K-DBDRS 18-item ADHD + KSADS-COMP mood/anxiety + caregiver PHQ-9/GAD-7 $\ge 10$; TreeSHAP stratum-dilution audit | **Table 1** (survey-weighted), **Table 4** (co-primary Lifetime & Current Active ODD), and all **v10 Supplementary Sensitivity, Heterogeneity, SAS-SV Overlap, & Comorbidity Tables** | ~5–7 min |
 
 ---
